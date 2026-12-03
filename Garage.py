@@ -29,43 +29,43 @@ class Garage:
             return f"Garage {self.name}: {self.__cars} cars, closed"
     def __door_ok(self):
         return self.is_open()
-    def __space_ok(self):
-        if (6 - self.__cars) >= 0:
+    def __space_ok(self,n):
+        if 0 < (n + self.__cars) < 6:
             return True
         else:
             return False
     def __cars_ok(self,n):
-        if n <= 6-self.__cars:
+        if 0 <= self.__cars-n:
             return True
         else:
             return False
     def __ready_in(self,n):
-        if self.__door_ok() and self.__space_ok:
+        if self.__door_ok() and self.__space_ok(n):
             return True
         else:
             return False
     def can_enter(self,n):
         return self.__ready_in(n)
     def enter(self,n):
-        if n<0:
+        if n<=0:
             print("Invalid number.")
-        elif self.__door_ok == False:
+        elif self.__door_ok() == False:
             print("Door closed.")
-        elif self.__space_ok() == False:
+        elif self.__space_ok(n) == False:
             print("Garage full.")
         else:
             self.__cars+=n
             self.__moves+=1
             print(f"In: {n} car(s).")
     def leave(self,n):
-        if n<0:
+        if n<=0:
             print("Invalid number.")
-        elif self.__door_ok == False:
+        elif self.__door_ok() == False:
             print("Door closed.")
         elif self.__cars_ok(n) == False:
-            print("Not enough space.")
+            print("Not enough cars.")
         else:
-            self.__cars+=n
+            self.__cars-=n
             self.__moves+=1
             print(f"Out: {n} car(s).")
             
